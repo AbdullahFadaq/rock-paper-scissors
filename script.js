@@ -3,6 +3,7 @@ console.log("hello... logged in. \n beeb boop");
 
 let humanScore = 0;
 let computerScore = 0;
+let gameOver = false;
 
 const displayHumanChoice = document.querySelector(".player-choice .choice");
 const displayComputerChoice = document.querySelector(".computer-choice .choice");
@@ -31,6 +32,10 @@ document.querySelector(".reset-button").addEventListener("click", resetGame);
 
 
 function playRound(humanChoice){
+    //to players from choosing when the game is over
+    if(gameOver)
+        return ;
+    
     const computerChoice = getComputerChoice();
 
     // displayHumanChoice.textContent = displayChoice(humanChoice);
@@ -54,8 +59,14 @@ function playRound(humanChoice){
          displayResult.innerHTML = "The player <span class = `winner`>Wins! </span>"
          + humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1) + " beats "+computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) ;
          humanScore++;
-
          humanScoreDisplay.textContent = humanScore;
+
+         if(humanScore === 5){
+            gameOver = true; // ends the game
+            displayResult.textContent = "Congratulations! You reached 5 points and won the game!";
+            displayResult.setAttribute("style", "font-size: 52px; font-weight: bold;");
+            setTimeout(resetGame, 3000);
+    }
     }
 
 
@@ -68,16 +79,26 @@ function playRound(humanChoice){
          displayResult.innerHTML = "You <span class = `winner`>Lost! </span>" 
          +computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) + " beats "+humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1);
          computerScore++;
-
          computerScoreDisplay.textContent=computerScore;
+
+        if(computerScore === 5){
+            gameOver = true; //ends the game
+            displayResult.textContent = "The computer reached 5 points and won the game! Better luck next time.";
+            displayResult.setAttribute("style", "font-size: 52px; font-weight: bold;");
+            setTimeout(resetGame, 3000);
+    }
     }
 
+    
+
+       
 
 
 }
 
 
 function resetGame (){
+    gameOver = false;
 
     humanScore = 0;
     computerScore = 0;
@@ -89,6 +110,9 @@ function resetGame (){
     displayComputerChoice.textContent = "-";
 
     displayResult.textContent = "Make a choice to start the game."
+
+    //removes inline style from displayResult
+    displayResult.removeAttribute("style");
 
 }
 
