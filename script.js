@@ -64,8 +64,8 @@ function playRound(humanChoice){
          if(humanScore === 5){
             gameOver = true; // ends the game
             displayResult.textContent = "Congratulations! You reached 5 points and won the game!";
-            displayResult.setAttribute("style", "font-size: 52px; font-weight: bold;");
-            setTimeout(resetGame, 3000);
+            displayResult.setAttribute("style", "font-size: 48px; font-weight: bold;");
+            setTimeout(resetGame, 5000);
     }
     }
 
@@ -84,8 +84,8 @@ function playRound(humanChoice){
         if(computerScore === 5){
             gameOver = true; //ends the game
             displayResult.textContent = "The computer reached 5 points and won the game! Better luck next time.";
-            displayResult.setAttribute("style", "font-size: 52px; font-weight: bold;");
-            setTimeout(resetGame, 3000);
+            displayResult.setAttribute("style", "font-size: 48px; font-weight: bold;");
+            setTimeout(resetGame, 5000);
     }
     }
 
