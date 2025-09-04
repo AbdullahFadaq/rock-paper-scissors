@@ -89,11 +89,6 @@ function playRound(humanChoice){
     }
     }
 
-    
-
-       
-
-
 }
 
 
